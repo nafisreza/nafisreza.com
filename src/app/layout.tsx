@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Nafis Reza",
     locale: "en_US",
     type: "website",
-    images: [{ url: "/nafisreza.jpg", width: 800, height: 800, alt: "Nafis Reza" }],
+    images: [{ url: "/avatar.jpg", width: 512, height: 512, alt: "Nafis Reza" }],
   },
   twitter: {
     title: "Nafis Reza",
