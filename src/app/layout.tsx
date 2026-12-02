@@ -1,59 +1,33 @@
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
-import { DATA } from "@/data/resume";
-import "./globals.css";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import Navbar from "@/components/navbar";
+import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import "./globals.css";
 
-const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url),
-  title: {
-    default: "Nafis Reza - Software Engineer",
-    template: `%s | ${DATA.name}`,
-  },
-  description: "I am a fullstack engineer focused on building modern, accessible, human-centered products. Softwares I architect, drive businesses forward.",
-  keywords: ["Nafis Reza", "Nafis", "nafisreza", "fullstack engineer", "software engineer", "web development"],
+  metadataBase: new URL("https://nafisreza.com"),
+  title: "Nafis Reza",
+  description:
+    "Software engineer and engineering leader. Head of Engineering at Lomi.",
+  keywords: ["Nafis Reza", "nafisreza", "software engineer", "head of engineering"],
   openGraph: {
-    title: `${DATA.name}`,
-    description: "I am a fullstack engineer focused on building modern, accessible, human-centered products. Softwares I architect, drive businesses forward.",
-    url: DATA.url,
-    siteName: `${DATA.name}`,
+    title: "Nafis Reza",
+    description:
+      "Software engineer and engineering leader. Head of Engineering at Lomi.",
+    url: "https://nafisreza.com",
+    siteName: "Nafis Reza",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "https://www.nafisreza.com/Portfolio.png",
-        width: 1200,
-        height: 630,
-        alt: "Nafis Reza - Software Engineer",
-      },
-    ],
+    images: [{ url: "/nafisreza.jpg", width: 800, height: 800, alt: "Nafis Reza" }],
+  },
+  twitter: {
+    title: "Nafis Reza",
+    card: "summary",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    title: `${DATA.name}`,
-    card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
   },
 };
 
@@ -65,15 +39,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-5xl mx-auto py-12 sm:py-24 px-6 bg-dot-white/[0.2]",
-          fontSans.variable,
-        )}
+        className={`${inter.className} mx-auto min-h-screen max-w-xl bg-neutral-950 px-6 py-16 text-[15px] text-neutral-300 antialiased sm:py-24`}
       >
-        <TooltipProvider delayDuration={0}>
-          {children}
-          <Navbar />
-        </TooltipProvider>
+        {children}
         <Analytics />
       </body>
     </html>

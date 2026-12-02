@@ -1,232 +1,144 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import { SectionLabel } from "@/components/section-label";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
-import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { DATA } from "@/data/resume";
-import Link from "next/link";
-import { OpenSourceCard } from "@/components/open-source-card";
+import Image from "next/image";
 
-const BLUR_FADE_DELAY = 0.04;
+const work = [
+  {
+    role: "Head of Engineering",
+    company: "Lomi",
+    href: "https://heylomi.ai",
+    period: "Nov 2025 — Present",
+  },
+  {
+    role: "Lead Software Engineer",
+    company: "Navigator Labs",
+    href: "https://nav-labs.com",
+    period: "Nov 2025 — Present",
+  },
+  {
+    role: "Senior Software Engineer",
+    company: "Liten Media",
+    href: "https://liten.media",
+    period: "Jan 2025 — Aug 2025",
+  },
+  {
+    role: "Software Engineer",
+    company: "Guideasy",
+    href: "https://guideasy.com",
+    period: "Nov 2023 — Dec 2024",
+  },
+  {
+    role: "Freelance Software Engineer",
+    company: "Fiverr",
+    href: "https://www.fiverr.com",
+    period: "May 2020 — Oct 2023",
+  },
+];
+
+const links = [
+  { label: "X", href: "https://x.com/nafisreza" },
+  { label: "GitHub", href: "https://github.com/nafisreza" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/nafisreza" },
+  { label: "Email", href: "mailto:nafisrezabd@gmail.com" },
+];
+
+function A({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-neutral-100 underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-neutral-300"
+    >
+      {children}
+    </a>
+  );
+}
 
 export default function Page() {
   return (
-    <main className="flex flex-col min-h-[100dvh] space-y-10">
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 flex justify-between">
-            <div className="flex-col flex flex-1 space-y-1.5">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]} 👋`}
-              />
-              <BlurFadeText
-                className="max-w-[600px] md:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY}>
-              <Avatar className="size-28 border">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
-          </div>
+    <main>
+      <header className="mb-12 flex items-center gap-4">
+        <Image
+          src="/avatar.jpg"
+          alt="Nafis Reza"
+          width={56}
+          height={56}
+          priority
+          className="size-14 rounded-full object-cover grayscale"
+        />
+        <div>
+          <h1 className="text-lg font-semibold text-neutral-100">Nafis Reza</h1>
+          <p className="text-neutral-400">Head of Engineering at Lomi</p>
         </div>
+      </header>
+
+      <section className="space-y-5 leading-relaxed">
+        <p>
+          I&apos;m a software engineer and engineering leader from Dhaka. I run
+          engineering at <A href="https://heylomi.ai">Lomi</A> and lead software
+          development at <A href="https://nav-labs.com">Navigator Labs</A>,
+          building AI-powered products end to end — from agent systems to the
+          infrastructure they run on.
+        </p>
+        <p>
+          Previously, I was leading engineering at{" "}
+          <A href="https://liten.media">Liten Media</A>, a software agency in
+          London, and an early engineer at{" "}
+          <A href="https://guideasy.com">Guideasy</A>, a travel startup I helped
+          take from zero to 50K+ monthly users across three countries.
+        </p>
+        <p>
+          I taught myself to code in high school and have been shipping ever
+          since. I care about simple systems, fast software, and open source —
+          I&apos;ve contributed to{" "}
+          <A href="https://github.com/php/web-php">php</A>,{" "}
+          <A href="https://github.com/typehero/typehero">typehero</A>, and{" "}
+          <A href="https://github.com/apache/amoro">apache</A>.
+        </p>
       </section>
-      <section id="about">
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <h2 className="text-xl font-bold">About</h2>
-        </BlurFade>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <article className="prose prose-invert max-w-full text-pretty font-sans text-sm text-muted-foreground">
-            <p className="mb-2 mt-2">
-              I'm a{" "}
-              <span className="text-yellow-200 font-semibold">
-                fullstack engineer
-              </span>{" "}
-              focused on building modern, accessible, human-centered products.
-            </p>
-            I taught myself to code when I was in middle school (while most were
-            trying to survive algebra). Since then, it's been a nonstop journey
-            of leveling up and expanding my skill set. Recently, I've been
-            diving into <span className="text-yellow-200">open source</span>{" "}
-            because, hey, it's time to give back. On the side, I freelance on
-            Fiverr, where I've teamed up with{" "}
-            <span className="text-yellow-200">
-              70+ clients from 11 countries
+
+      <section className="mt-12">
+        <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-neutral-500">
+          Work
+        </h2>
+        <ul className="space-y-3">
+          {work.map((job) => (
+            <li
+              key={job.role + job.company}
+              className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+            >
+              <span>
+                <span className="text-neutral-100">{job.role}</span>
+                {job.company && (
+                  <span className="text-neutral-400">
+                    {" · "}
+                    {job.href ? (
+                      <A href={job.href}>{job.company}</A>
+                    ) : (
+                      job.company
+                    )}
+                  </span>
+                )}
+              </span>
+              <span className="shrink-0 text-sm tabular-nums text-neutral-500 sm:text-[15px]">
+                {job.period}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-neutral-500">
+          Connect
+        </h2>
+        <p className="text-neutral-400">
+          {links.map((link, i) => (
+            <span key={link.label}>
+              <A href={link.href}>{link.label}</A>
+              {i < links.length - 1 && " · "}
             </span>
-            , turning their ideas into web realities. As for the startup world,
-            I was a <span className="text-yellow-200">founding engineer</span>{" "}
-            at Guideasy — a remote travel startup,{" "}
-            <span className="text-yellow-200">building the MVP</span> from
-            scratch. Then, I worked at a{" "}
-            <span className="text-yellow-200">software agency</span> based in
-            London, UK. Currently, I'm a Senior Software Engineer at Navigator
-            Labs , architecting{" "}
-            <span className="text-yellow-200">AI-powered solutions </span>
-            for the Vero team.
-          </article>
-        </BlurFade>
-      </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <Badge key={skill}>{skill}</Badge>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Work Experience</h2>
-          </BlurFade>
-          {DATA.work.map((work, id) => (
-            <BlurFade
-              key={work.company}
-              delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-            >
-              <ResumeCard
-                key={work.company}
-                logoUrl={work.logoUrl}
-                altText={work.company}
-                title={work.company}
-                subtitle={work.title}
-                href={work.href}
-                badges={work.badges}
-                period={`${work.start} - ${work.end ?? "Present"}`}
-                description={work.description}
-                location={work.location}
-              />
-            </BlurFade>
           ))}
-        </div>
-      </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-3">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          {DATA.education.map((education, id) => (
-            <BlurFade
-              key={education.school}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-            >
-              <ResumeCard
-                key={education.school}
-                href={education.href}
-                logoUrl={education.logoUrl}
-                altText={education.school}
-                title={education.school}
-                subtitle={education.degree}
-                period={education.start}
-                location="Dhaka, Bangladesh"
-              />
-            </BlurFade>
-          ))}
-        </div>
-      </section>
-      <section id="projects">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <SectionLabel>Projects</SectionLabel>
-                <h2 className="text-2xl font-bold tracking-tighter sm:text-5xl">
-                  Check out my latest works
-                </h2>
-                <p className="text-muted-foreground text-sm md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I&apos;ve worked on a variety of projects, from simple
-                  websites to complex web applications. Here are a few of my
-                  favorite ones.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto">
-            {DATA.projects.map((project, id) => (
-              <BlurFade
-                key={project.title}
-                delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-              >
-                <ProjectCard
-                  href={project.href}
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  dates={project.dates}
-                  tags={project.technologies}
-                  image={project.image}
-                  video={project.video}
-                  links={project.links}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="hackathons">
-        <div className="space-y-12 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 13}>
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <SectionLabel>Open Source</SectionLabel>
-                <h2 className="text-2xl font-bold tracking-tighter sm:text-5xl">
-                  Software should be free!
-                </h2>
-                <p className="text-muted-foreground text-sm md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  I love contributing to open source projects. It's a great way
-                  to collaborate with developers worldwide, learn new things,
-                  and give back to the community.
-                </p>
-              </div>
-            </div>
-          </BlurFade>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {DATA.openSource.map((project, id) => (
-              <BlurFade
-                key={project.name}
-                delay={BLUR_FADE_DELAY * 14 + id * 0.05}
-              >
-                <OpenSourceCard
-                  name={project.name}
-                  stars={project.stars}
-                  details={project.details}
-                  repo={project.repo}
-                  fork={project.fork}
-                />
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="contact">
-        <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
-            <div className="space-y-3">
-              <SectionLabel>What&apos;s Next?</SectionLabel>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-                Get In Touch
-              </h2>
-              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Whether you have a project to discuss or just want to say hi, my
-                inbox is open for all!
-              </p>
-            </div>
-          </BlurFade>
-        </div>
+        </p>
       </section>
     </main>
   );
